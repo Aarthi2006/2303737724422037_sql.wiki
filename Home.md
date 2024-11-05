@@ -179,6 +179,199 @@ where job="Manager";
 40)
 select max(salary) from employee;
 ![1000011455](https://github.com/user-attachments/assets/13b7cbce-d582-4b67-a0bb-428dc2fcabf9)
+41)
+select min(salary) from employee;
+![1000011457](https://github.com/user-attachments/assets/8b825463-9aed-4412-8dc2-0bcc0a2f3b82)
+42)
+select ename,format(salary,0) salary from employee;
+![1000011458](https://github.com/user-attachments/assets/a38e5be2-c2b6-47eb-b886-4397fba3e6f6)
+43)
+select ucase(ename) name,salary from employee;
+44)
+select ename,char_length(ename) char_count from employee;
+45)
+select ename,concat("Rs",salary) from employee;
+46)
+select ename,left(job,3) from employee;
+47)
+alter table employee add column hire_date date
+![1000011459](https://github.com/user-attachments/assets/c5cae96f-f2e0-4b6c-92a8-0829332ef3f1)
+48)
+update employee set hire_date="2005-08-18";
+![1000011460](https://github.com/user-attachments/assets/eeb97af1-c09c-4523-ad51-d225c059cf43)
+49)
+update employee set hire_date="2005-08-18"
+where job="Scientist";
+![1000011461](https://github.com/user-attachments/assets/f2d019a0-ddc8-4240-850a-bab609a95c28)
+50)
+select now();
+to display current time
+51)
+select date();
+![1000011462](https://github.com/user-attachments/assets/bd731a11-41d5-4ec0-90d0-a3f5208f63b7)
+52)
+select date_format(date(),"%d/%m/%y");
+to format the date as date/month/year
+53)
+select datediff(curdate(),"2017-01-11");
+54)
+select date_add(curdate(),interval 1 day)as"After one day";
+select date_add(curdate(),interval 1 week)as"After one week";
+55)
+select job,avg(salary) from employee group by job;
+![1000011463](https://github.com/user-attachments/assets/ef9c969d-80e6-4639-b548-ee5221d5cf0d)
+56)
+select job,salary from employee group by job;
+![1000011464](https://github.com/user-attachments/assets/23ef3c3d-5e4e-4c83-b47a-20612302824a)
+57)
+select job,salary from employee group by job;
+![1000011465](https://github.com/user-attachments/assets/c0238ff2-8c99-42ac-a6ed-5ed72c7329d2)
+58)
+select job,ename from employee group by job;
+![1000011466](https://github.com/user-attachments/assets/c6f29284-8d52-4ead-abca-90f744be8819)
+59)
+select job,count(emp_id) from employee group by job
+having count(emp_id)>1;
+![1000011467](https://github.com/user-attachments/assets/1386df2b-6edc-49f8-b0dd-f6b0848a109f)
+60)
+select job,count(emp_id) from employee group by job
+having count(emp_id)>1
+order by job;
+![1000011468](https://github.com/user-attachments/assets/100d8dc5-6c7b-4faf-b14d-68aff896a51d)
+61)
+select job,count(emp_id) from employee where salary>80000 group by job
+having count(emp_id)>1
+order by job;
+![1000011469](https://github.com/user-attachments/assets/3a28066a-8458-471a-a6a5-79f6c541ad8b)
+62)
+create table employee(
+emp_id int AUTO_INCREMENT,
+ename varchar(20) not null,
+job varchar(30) default 'unassigned',
+salary int,
+pan varchar(30) unique,
+check (salary>50000)
+);
+![1000011470](https://github.com/user-attachments/assets/89b51ec8-f4c5-4a85-a96f-ace164d33bb6)
+63)
+alter table employee
+modify ename varchar(30) not null;
+64)
+alter table employee
+alter job set default 'unassigned';
+65)
+alter table employee
+alter job drop default;
+66)
+alter table employee
+add constraint check_salary check (salary>50000);
+67)
+CREATE table branch(
+  branch_id int primary key,
+  br_name varchar(30) not null,
+  addr varchar(150));
+insert into Branch values(1,'Salem','17,AST COMPLEX'),(2,'Namakkal','7,Nehru stree'),(3,'Theni','28,Rajaji colony');
+![1000011473](https://github.com/user-attachments/assets/5195efd6-58d7-4f16-84e8-50d93a70c309)
+68)
+create table employee(
+emp_id int ,
+ename varchar(20),
+job varchar(30),
+salary int,
+branch_id int,
+constraint fr_branchid foreign key(branch_id) references branch(branch_id)
+);
+insert into employee values(1,'Priya','Teacher',55000,2);
+insert into employee values(2,'Deva','Engineer',80000,3);
+insert into employee values(3,'Mathi','HR',90000,1);
+insert into employee values(4,'Pooja','CEO',95000,2);
+insert into employee values(5,'Preethi','Manager',58000,3);
+insert into employee values(6,'Dharshini','Dentist',60000,1);
+insert into employee values(7,'Sneha','HR',85000,2);
+insert into employee values(8,'Rithani','Professor',92000,3);
+insert into employee values(9,'Shree','Manager',57000,2);
+insert into employee values(10,'Swetha','
+![1000011474](https://github.com/user-attachments/assets/6405a714-e16c-45f8-a660-acf684ebf976)
+CEO',95000,3);
+69)
+create index name_index on employee(ename);
+creating index
+70)
+alter table 
+drop index name_index;
+71)
+delete from Branch where branch_id=2;
+![1000011475](https://github.com/user-attachments/assets/d51194dd-3820-4346-9109-1f95d7ae9ec5)
+72)
+employee.emp_id,employee.ename,employee.job,branch.br_name from employee join Branch
+on employee.branch_id=branch.branch_id;
+![1000011476](https://github.com/user-attachments/assets/9367d95e-a5d1-4758-bed2-8396bb720cef)
+73)
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee inner join Branch
+on employee.branch_id=branch.branch_id order by employee.emp_id;
+![1000011477](https://github.com/user-attachments/assets/b3d4ba7c-7296-4a36-a881-228f0fc72f47)
+74)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
