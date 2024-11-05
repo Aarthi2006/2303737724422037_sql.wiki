@@ -311,6 +311,59 @@ SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee 
 on employee.branch_id=branch.branch_id order by employee.emp_id;
 ![1000011477](https://github.com/user-attachments/assets/b3d4ba7c-7296-4a36-a881-228f0fc72f47)
 74)
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee left join Branch
+on employee.branch_id=branch.branch_id order by employee.emp_id;
+![1000011478](https://github.com/user-attachments/assets/715f8d24-a76d-4159-adda-e7119f9390e6)
+75)
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee cross join Branch
+on employee.branch_id=branch.branch_id order by employee.emp_id;
+![1000011478](https://github.com/user-attachments/assets/344e53bb-cfeb-472d-9667-817924244c9b)
+76)
+select b.br_name,count(e.emp_id)
+from branch as b join employee as e
+on b.branch_id =e.branch_id 
+group by e.branch_id;
+![1000011479](https://github.com/user-attachments/assets/ffe3cf3b-8f7d-48da-914f-e46b0150ab25)
+77)
+select * from employee
+where branch_id=(select branch_id from branch where br_name='Salem');
+![1000011480](https://github.com/user-attachments/assets/a9dbd9c9-1c77-46b7-8871-6b46a79f0c32)
+78)
+select * from employee
+where salary=(select min(salary) from employee
+79)
+select branch_id,br_name from branch
+where exists (select * from employee where job = "Manager" and branch.branch_id=employee.branch_id);
+![1000011481](https://github.com/user-attachments/assets/25ff2ca8-da38-4589-88bf-28e8ed4930c5)
+80)
+select * from branch 
+where branch_id= any(
+select branch_id from employee  where salary >60000);
+81)
+select * from employee
+where branch_id<>all(
+select * from branch 
+where br_name="salem");
+82)
+CREATE VIEW emp_br as 
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee join Branch
+on employee.branch_id=branch.branch_id;
+select * from emp_br;
+![1000011482](https://github.com/user-attachments/assets/96a54826-14c7-4271-ac72-18078716a4bd)
+83)
+select * from emp_br
+where job ="Manager";
+![1000011483](https://github.com/user-attachments/assets/6b0f1306-00fa-405e-9c35-5b90004d5631)
+84)
+drop view emp_br;
+
+
+
+
+
+
+
+
 
 
 
